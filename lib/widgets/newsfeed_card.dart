@@ -11,7 +11,7 @@ class NewsFeedCard extends StatelessWidget {
   final bool hasImage;
   final String? imagePath;
   final String? avatarPath;
-  // Profile photo of the Facebook account owner (the one writing comments)
+  // Profile photo of account owner
   final String ownerAvatarPath;
 
   const NewsFeedCard({
