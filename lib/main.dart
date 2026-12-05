@@ -19,6 +19,12 @@ class KwentuhanApp extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: APP_NAME, // Enhancement 4
+          // TabBar needs MaterialLocalizations; provide them explicitly.
+          localizationsDelegates: const [
+            DefaultMaterialLocalizations.delegate,
+            DefaultWidgetsLocalizations.delegate,
+          ],
+          supportedLocales: const [Locale('en', 'US')],
           initialRoute: '/home',
           routes: {
             '/newsfeed': (context) => const NewsFeedScreen(),

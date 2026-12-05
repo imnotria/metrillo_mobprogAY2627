@@ -1,55 +1,70 @@
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart' as notif;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-// General Enhancement: 20 notifications (name, post, description)
-const List<(String, String, String)> _notifications = [
-  ('Kyle Batumbakal', 'new SDG unlocked', 'liked your post'),
-  ('NeoKim Gonzalez', 'Ilocos Longgansa', 'commented on your post'),
-  ('Maria Santos', 'Finals week', 'shared your post'),
-  ('Juan Dela Cruz', 'Roadtrip', 'tagged you in a post'),
-  ('Angela Reyes', 'Flutter 2AM', 'liked your comment'),
-  ('Paolo Mercado', 'Lab activity 2', 'commented on your post'),
-  ('Bea Villanueva', 'Sunset by the bay', 'liked your photo'),
-  ('Carlo Mendoza', 'Mobprog notes', 'replied to your comment'),
-  ('Trisha Navarro', 'Banana cue', 'liked your post'),
-  ('Miguel Ramos', 'Group meeting', 'mentioned you in a comment'),
-  ('Sofia Lim', 'Study group', 'invited you to an event'),
-  ('Rafael Cruz', 'Basketball night', 'liked your post'),
-  ('Isabel Tan', 'Coffee run', 'shared your post'),
-  ('Gabriel Ong', 'New phone', 'commented on your photo'),
-  ('Camille Diaz', 'Beach trip', 'tagged you in a photo'),
-  ('Enzo Aquino', 'Thesis defense', 'liked your comment'),
-  ('Nina Flores', 'Weekend plans', 'replied to your comment'),
-  ('Luis Garcia', 'Gaming session', 'liked your post'),
-  ('Hannah Bautista', 'Art showcase', 'shared your post'),
-  ('Marco Castillo', 'Hackathon', 'mentioned you in a comment'),
+// Notifications now match the posts shown in the newsfeed:
+// (name, post, description, avatar)
+const List<(String, String, String, String)> _notifications = [
+  ('Kyle Batumbakal', 'new SDG unlocked', 'liked your post',
+      'assets/images/monkey.jpg'),
+  ('NeoKim Gonzalez', 'For Sale! Ilocos Longgansa', 'commented on your post',
+      'assets/images/goat.png'),
+  ('Maria Marias', 'Finals week survival mode: ON', 'shared your post',
+      'assets/images/Rabbit.png'),
+  ('Juan Dela Cruz', 'Roadtrip to Ilocos with the barkada!',
+      'tagged you in a post', 'assets/images/Horse.png'),
+  ('Juju Mary', 'Milo Everyday', 'liked your comment',
+      'assets/images/Dog.png'),
+  ('Paolo never', 'Lab activity 2 done. Finally.', 'commented on your post',
+      'assets/images/donkey.jpeg'),
+  ('Bea who', 'Sunset by the bay never gets old.', 'liked your photo',
+      'assets/images/Cat.png'),
+  ('Carlo LOLO', 'Anyone have notes for Mobile Programming?',
+      'replied to your comment', 'assets/images/Rabbit.png'),
+  ('Koe Navarro', 'Merienda time! Banana cue for everyone.',
+      'liked your post', 'assets/images/donkey.jpeg'),
+  ('Miguel Lito', 'Everyday Stress.', 'mentioned you in a comment',
+      'assets/images/Horse.png'),
+  ('Kyle Batumbakal', 'new SDG unlocked', 'commented on your post',
+      'assets/images/monkey.jpg'),
+  ('NeoKim Gonzalez', 'For Sale! Ilocos Longgansa', 'liked your comment',
+      'assets/images/goat.png'),
+  ('Maria Marias', 'Finals week survival mode: ON', 'liked your post',
+      'assets/images/Rabbit.png'),
+  ('Juan Dela Cruz', 'Roadtrip to Ilocos with the barkada!',
+      'liked your photo', 'assets/images/Horse.png'),
+  ('Juju Mary', 'Milo Everyday', 'shared your post', 'assets/images/Dog.png'),
+  ('Paolo never', 'Lab activity 2 done. Finally.', 'liked your comment',
+      'assets/images/donkey.jpeg'),
+  ('Bea who', 'Sunset by the bay never gets old.', 'tagged you in a photo',
+      'assets/images/Cat.png'),
+  ('Carlo LOLO', 'Anyone have notes for Mobile Programming?',
+      'liked your post', 'assets/images/Rabbit.png'),
+  ('Koe Navarro', 'Merienda time! Banana cue for everyone.',
+      'commented on your photo', 'assets/images/donkey.jpeg'),
+  ('Miguel Lito', 'Everyday Stress.', 'replied to your comment',
+      'assets/images/Horse.png'),
 ];
 
-class NotificationScreen extends StatefulWidget {
+class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
 
-  @override
-  State<NotificationScreen> createState() => _NotificationScreenState();
-}
-
-class _NotificationScreenState extends State<NotificationScreen> {
   @override
   Widget build(BuildContext context) {
     return Container(
       color: Colors.white,
       width: ScreenUtil().screenWidth,
-      // Scrollable list; separated adds the Divider between each item
       child: ListView.separated(
         itemCount: _notifications.length,
         separatorBuilder: (context, index) => const Divider(height: 1),
         itemBuilder: (context, index) {
-          final (name, post, description) = _notifications[index];
-          return notif.NotificationWidget(
+          final (name, post, description, avatar) = _notifications[index];
+          return notif.CustomInformation(
             name: name,
             post: post,
             description: description,
+            imageUrl: avatar, // asset or network; falls back to an icon
           );
         },
       ),

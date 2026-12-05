@@ -1,7 +1,56 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'button.dart';
 import 'custom_text.dart';
+
+class ActionButton extends StatelessWidget {
+  const ActionButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton.icon(
+      onPressed: onPressed,
+      icon: Icon(icon),
+      label: Text(label),
+    );
+  }
+}
+
+class LikeButton extends StatefulWidget {
+  const LikeButton({super.key, required this.initialLikes});
+
+  final int initialLikes;
+
+  @override
+  State<LikeButton> createState() => _LikeButtonState();
+}
+
+class _LikeButtonState extends State<LikeButton> {
+  late int likes = widget.initialLikes;
+  bool isLiked = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return ActionButton(
+      icon: isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
+      label: likes.toString(),
+      onPressed: () {
+        setState(() {
+          isLiked = !isLiked;
+          likes += isLiked ? 1 : -1;
+        });
+      },
+    );
+  }
+}
 
 class NewsFeedCard extends StatelessWidget {
   final String userName;
@@ -27,10 +76,16 @@ class NewsFeedCard extends StatelessWidget {
   });
 
   Widget _buildAvatar(String? path) {
+    final ImageProvider? provider = path == null
+        ? null
+        : path.startsWith('http')
+            ? NetworkImage(path)
+            : AssetImage(path);
+
     return CircleAvatar(
       radius: ScreenUtil().setWidth(18),
       backgroundColor: Colors.grey[300],
-      backgroundImage: path != null ? AssetImage(path) : null,
+      backgroundImage: provider,
       onBackgroundImageError: path != null
           ? (exception, stackTrace) {
               debugPrint('Failed to load avatar ($path): $exception');
@@ -55,19 +110,25 @@ class NewsFeedCard extends StatelessWidget {
       );
     }
 
+    final Widget image = imagePath!.startsWith('http')
+        ? Image.network(
+            imagePath!,
+            width: double.infinity,
+            height: height,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => const Placeholder(),
+          )
+        : Image.asset(
+            imagePath!,
+            width: double.infinity,
+            height: height,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => const Placeholder(),
+          );
+
     return ClipRRect(
       borderRadius: BorderRadius.circular(ScreenUtil().setSp(8)),
-      child: Image.asset(
-        imagePath!,
-        width: double.infinity,
-        height: height,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) => SizedBox(
-          height: height,
-          width: double.infinity,
-          child: const Placeholder(),
-        ),
-      ),
+      child: image,
     );
   }
 
@@ -80,7 +141,7 @@ class NewsFeedCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Post author header (keeps monkey.jpg from avatarPath)
+
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
@@ -148,7 +209,6 @@ class NewsFeedCard extends StatelessWidget {
               ],
             ),
 
-            // Write a comment (uses ownerAvatarPath -> donkey.jpeg)
             Row(
               children: [
                 _buildAvatar(ownerAvatarPath),

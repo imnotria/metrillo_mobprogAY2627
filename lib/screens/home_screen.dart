@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../screens/notification_screen.dart';
 import '../screens/newsfeed_screen.dart';
+import '../screens/profile_screen.dart';
 import '../widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -31,8 +32,9 @@ class _HomeScreenState extends State<HomeScreen> {
         titleSpacing: ScreenUtil().setWidth(16),
         shadowColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
+        // Enhancement 1: show your name on the profile tab
         title: CustomText(
-          text: 'facebook',
+          text: _selectedIndex == 2 ? kMyName : 'facebook',
           fontSize: ScreenUtil().setSp(25),
           color: FB_PRIMARY,
           fontWeight: FontWeight.bold,
@@ -41,16 +43,23 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: PageView(
         controller: _pageController,
-        children: const <Widget>[NewsFeedScreen(), NotificationScreen()],
+        // Disable page swiping so it doesn't fight with the Profile tabs'
+        // horizontal swipe. Navigation is done with the bottom bar.
+        physics: const NeverScrollableScrollPhysics(),
         onPageChanged: (page) {
           setState(() {
             _selectedIndex = page;
           });
         },
+        children: const <Widget>[
+          NewsFeedScreen(),
+          NotificationScreen(),
+          ProfileScreen(),
+        ],
       ),
       bottomNavigationBar: BottomNavigationBar(
-        showSelectedLabels: false, // selected item
-        showUnselectedLabels: false, // unselected item
+        showSelectedLabels: false,
+        showUnselectedLabels: false,
         onTap: _onTappedBar,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
@@ -58,6 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: FB_PRIMARY,
         currentIndex: _selectedIndex,
@@ -66,9 +76,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _onTappedBar(int value) {
-    setState(() {
-      _selectedIndex = value;
-    });
-    _pageController.jumpToPage(value);
+    _pageController.jumpToPage(value); // onPageChanged updates the index
   }
 }
