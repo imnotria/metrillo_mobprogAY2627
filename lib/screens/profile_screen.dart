@@ -33,9 +33,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (path == null || path.isEmpty) return fallback;
     if (path.startsWith('http')) {
       return Image.network(path,
-          fit: fit, errorBuilder: (_, __, ___) => fallback);
+          fit: fit, errorBuilder: (_, _, _) => fallback);
     }
-    return Image.asset(path, fit: fit, errorBuilder: (_, __, ___) => fallback);
+    return Image.asset(path, fit: fit, errorBuilder: (_, _, _) => fallback);
   }
 
   @override

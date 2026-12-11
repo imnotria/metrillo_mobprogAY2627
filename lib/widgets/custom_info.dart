@@ -1,13 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'custom_text.dart';
+import '../screens/detail_screen.dart';
 
 class CustomInformation extends StatelessWidget {
   final String name;
   final String post;
   final String description;
-  final String? imageUrl;
+  final String? imageUrl; // avatar: asset path or http url (person icon if null)
   final Widget? icon;
+  // Added for the DetailScreen (all optional so old usages still work)
+  final String date;
+  final int numOfLikes;
+  final String? postImageUrl; // big photo shown on the DetailScreen
+  final bool atProfile;
 
   const CustomInformation({
     super.key,
@@ -16,12 +22,17 @@ class CustomInformation extends StatelessWidget {
     required this.description,
     this.imageUrl,
     this.icon,
+    this.date = '',
+    this.numOfLikes = 0,
+    this.postImageUrl,
+    this.atProfile = false,
   });
 
   @override
   Widget build(BuildContext context) {
     Widget image;
-    if (imageUrl == null) {
+    // Enhancement 2: image avatar, person icon when there is no image
+    if (imageUrl == null || imageUrl!.isEmpty) {
       image = const Icon(Icons.person);
     } else if (imageUrl!.startsWith('http')) {
       image = Image.network(
@@ -42,6 +53,24 @@ class CustomInformation extends StatelessWidget {
     }
 
     return ListTile(
+      // Clickable: opens the DetailScreen (same behavior as the PostCard)
+      onTap: atProfile
+          ? null
+          : () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => DetailScreen(
+                    userName: name,
+                    postContent: description,
+                    date: date,
+                    numOfLikes: numOfLikes,
+                    imageUrl: postImageUrl ?? '',
+                    profileImageUrl: imageUrl ?? '',
+                  ),
+                ),
+              );
+            },
       contentPadding: EdgeInsets.symmetric(
         horizontal: ScreenUtil().setWidth(16),
         vertical: ScreenUtil().setHeight(6),
